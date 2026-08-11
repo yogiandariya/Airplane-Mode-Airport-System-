@@ -1,0 +1,16 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 700px; margin: 40px auto; font-family: sans-serif;">
+    <h1>Available Flights</h1>
+
+    {% for flight in flights %}
+    <div style="border: 1px solid #ddd; padding: 16px; margin-bottom: 12px; border-radius: 6px;">
+        <h3>{{ flight.airline }}</h3>
+        <p>{{ flight.source_airport_code }} → {{ flight.destination_airport_code }}</p>
+        <p>{{ flight.formatted_date }} at {{ flight.time_of_departure }} · {{ flight.formatted_duration }}</p>
+        <a href="/{{ flight.route }}">View Flight</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

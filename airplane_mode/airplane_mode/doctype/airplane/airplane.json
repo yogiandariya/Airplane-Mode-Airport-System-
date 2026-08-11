@@ -23,7 +23,8 @@
    "fieldname": "airline",
    "fieldtype": "Link",
    "label": "Airline",
-   "options": "Airline"
+   "options": "Airline",
+   "reqd": 1
   },
   {
    "fieldname": "capacity",
@@ -36,13 +37,8 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "links": [
-  {
-   "link_doctype": "Airplane",
-   "link_fieldname": "Airline"
-  }
- ],
- "modified": "2026-08-06 13:22:27.539872",
+ "links": [],
+ "modified": "2026-08-11 17:46:30.599720",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane",

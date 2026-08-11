@@ -1,0 +1,13 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 600px; margin: 40px auto; font-family: sans-serif;">
+    <h2>{{ airline }}</h2>
+    <p><strong>Route:</strong> {{ source_airport_code }} → {{ destination_airport_code }}</p>
+    <p><strong>Date of Departure:</strong> {{ formatted_date }}</p>
+    <p><strong>Time of Departure:</strong> {{ time_of_departure }}</p>
+    <p><strong>Duration:</strong> {{ formatted_duration }}</p>
+
+    <a href="/book-flight?flight={{ name }}">Book Flight</a>
+</div>
+{% endblock %}

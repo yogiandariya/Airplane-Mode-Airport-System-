@@ -9,7 +9,8 @@
  "field_order": [
   "first_name",
   "last_name",
-  "dob"
+  "dob",
+  "full_name"
  ],
  "fields": [
   {
@@ -30,6 +31,12 @@
    "in_list_view": 1,
    "label": "DOB",
    "reqd": 1
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -40,7 +47,7 @@
    "link_fieldname": "passenger"
   }
  ],
- "modified": "2026-08-06 14:08:13.638470",
+ "modified": "2026-08-11 12:19:58.899723",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Flight Passenger",
