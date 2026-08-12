@@ -17,7 +17,7 @@
  "message": "<p>Your Flight is in within 24 hours</p>\n",
  "message_type": "Markdown",
  "minutes_offset": 0,
- "modified": "2026-08-11 18:57:51.603710",
+ "modified": "2026-08-12 09:43:35.342473",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Flight Departure Notification",
@@ -33,5 +33,5 @@
  ],
  "send_system_notification": 0,
  "send_to_all_assignees": 0,
- "subject": "Departs in 24 hours!"
+ "subject": "{{ doc.date_of_departure }} in 24 hours!"
 }

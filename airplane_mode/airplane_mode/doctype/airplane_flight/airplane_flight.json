@@ -3,7 +3,7 @@
  "allow_bulk_edit": 1,
  "allow_guest_to_view": 1,
  "allow_rename": 1,
- "autoname": "format:{airline}-{#####}-{MM}-{YYYY}",
+ "autoname": "format:{airplane}-{MM}-{YYYY}-{#####}",
  "creation": "2026-08-11 14:14:00.366300",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -21,6 +21,8 @@
   "column_break_ezib",
   "destination_airport",
   "destination_airport_code",
+  "section_break_vdwi",
+  "flight_price",
   "departure_details_section",
   "date_of_departure",
   "duration",
@@ -51,6 +53,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "amended_from.date_of_departure",
    "fieldname": "date_of_departure",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -58,6 +61,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "amended_from.time_of_departure",
    "fieldname": "time_of_departure",
    "fieldtype": "Time",
    "in_list_view": 1,
@@ -65,6 +69,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "amended_from.duration",
    "fieldname": "duration",
    "fieldtype": "Duration",
    "in_list_view": 1,
@@ -80,6 +85,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "amended_from.source_airport",
    "fieldname": "source_airport",
    "fieldtype": "Link",
    "label": "Source Airport",
@@ -95,6 +101,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "amended_from.destination_airport",
    "fieldname": "destination_airport",
    "fieldtype": "Link",
    "label": "Destination Airport",
@@ -138,9 +145,22 @@
    "label": "Is Published"
   },
   {
+   "fetch_from": "amended_from.airplane",
    "fieldname": "route",
    "fieldtype": "Data",
    "label": "Route"
+  },
+  {
+   "fieldname": "section_break_vdwi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "amended_from.flight_price",
+   "fieldname": "flight_price",
+   "fieldtype": "Currency",
+   "label": "Flight Price",
+   "non_negative": 1,
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -153,7 +173,7 @@
    "link_fieldname": "Flight"
   }
  ],
- "modified": "2026-08-11 17:18:32.581460",
+ "modified": "2026-08-12 12:06:59.962718",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Flight",
