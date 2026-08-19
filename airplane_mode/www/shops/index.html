@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Shops</title>
+    <link rel="stylesheet" href="/assets/airplane_mode/css/picnic.min.css">
+    <style>
+        body { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .shop-card { border: 1px solid #ddd; padding: 16px; margin-bottom: 12px; border-radius: 6px; }
+        .status-available { color: green; font-weight: bold; }
+        .status-occupied { color: #b33; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Available Shops</h1>
+
+    {% for shop in shops %}
+    <div class="shop-card">
+        <h3>{{ shop.shop_name }} ({{ shop.shop_number }})</h3>
+        <p>Airport: {{ shop.airport }} &middot; Area: {{ shop.area }} sq ft</p>
+        <p class="status-{{ shop.status.lower() }}">{{ shop.status }}</p>
+        <a href="/{{ shop.route }}" class="button">View Shop</a>
+    </div>
+    {% endfor %}
+</body>
+</html>

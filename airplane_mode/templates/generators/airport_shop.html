@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ doc.shop_name }}</title>
+    <link rel="stylesheet" href="/assets/airplane_mode/css/picnic.min.css">
+    <style>
+        body { max-width: 700px; margin: 40px auto; padding: 0 20px; }
+    </style>
+</head>
+<body>
+    <h1>{{ doc.shop_name }}</h1>
+    <p><strong>Shop Number:</strong> {{ doc.shop_number }}</p>
+    <p><strong>Airport:</strong> {{ doc.airport }}</p>
+    <p><strong>Area:</strong> {{ doc.area }} sq ft</p>
+    <p><strong>Status:</strong> {{ doc.status }}</p>
+
+    {% if doc.status == "Occupied" and tenant_name %}
+    <p><strong>Current Tenant:</strong> {{ tenant_name }}</p>
+    {% endif %}
+
+    <a href="/shop-lead?shop={{ doc.name }}" class="button primary">I'm Interested — Submit a Lead</a>
+
+    <p><a href="/shops">&larr; Back to all shops</a></p>
+</body>
+</html>

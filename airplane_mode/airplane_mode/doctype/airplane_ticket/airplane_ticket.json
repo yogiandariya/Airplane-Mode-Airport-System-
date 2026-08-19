@@ -29,7 +29,8 @@
   "departure_date",
   "departure_time",
   "column_break_dykv",
-  "duration_of_flight"
+  "duration_of_flight",
+  "gate_number"
  ],
  "fields": [
   {
@@ -178,6 +179,13 @@
    "fieldname": "route",
    "fieldtype": "Data",
    "label": "Route"
+  },
+  {
+   "fetch_from": "flight.gate_number",
+   "fieldname": "gate_number",
+   "fieldtype": "Data",
+   "label": "Gate Number",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -190,7 +198,7 @@
    "link_fieldname": "Passenger"
   }
  ],
- "modified": "2026-08-12 10:51:32.272927",
+ "modified": "2026-08-19 14:22:55.795466",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Ticket",
@@ -206,6 +214,17 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Agent",
    "share": 1,
    "write": 1
   }
