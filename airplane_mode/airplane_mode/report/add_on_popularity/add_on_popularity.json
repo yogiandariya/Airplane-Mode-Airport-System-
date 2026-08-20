@@ -1,0 +1,32 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-08-19 11:22:12.616841",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-08-19 11:22:44.683888",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Add-on Popularity",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT\n    addon.item AS \"Add-On Type:Link/Airplane Ticket Add-on Type:200\",\n    COUNT(*) AS \"Sold Count:Int:150\"\nFROM\n    `tabAirplane Ticket Add-on Item` addon\nINNER JOIN\n    `tabAirplane Ticket` ticket ON addon.parent = ticket.name\nWHERE\n    ticket.docstatus = 1\nGROUP BY\n    addon.item\nORDER BY\n    COUNT(*) DESC",
+ "ref_doctype": "Airplane Ticket",
+ "report_name": "Add-on Popularity",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

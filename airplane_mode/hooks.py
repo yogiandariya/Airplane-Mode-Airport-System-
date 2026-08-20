@@ -5,6 +5,13 @@ app_description = "Shows each details from ticket"
 app_email = "vijay@frappe.io"
 app_license = "mit"
 
+
+fixtures = [
+    {
+        "doctype": "Shop Type",
+        "filters": [["name", "in", ["Stall", "Walk-through", "Normal"]]],
+    }
+]
 # Apps
 # ------------------
 
@@ -72,7 +79,7 @@ app_license = "mit"
 
 # automatically load and sync documents of this doctype from downstream apps
 # importable_doctypes = [doctype_1]
-
+website_generators = ["Airplane Flight", "Airport Shop"]
 # Jinja
 # ----------
 
@@ -166,7 +173,15 @@ app_license = "mit"
 #         "airplane_mode.tasks.monthly"
 #     ],
 # }
-
+# hooks.py
+scheduler_events = {
+    "daily": [
+        "airplane_mode.airport_shop_management.tasks.send_rent_reminders"
+    ],
+    "monthly": [
+        "airplane_mode.airport_shop_management.tasks.send_rent_reminders"
+    ]
+}
 # Testing
 # -------
 

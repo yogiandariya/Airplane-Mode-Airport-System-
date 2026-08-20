@@ -9,7 +9,8 @@
  "field_order": [
   "founding_year",
   "customer_care_number",
-  "headquaters"
+  "headquaters",
+  "website"
  ],
  "fields": [
   {
@@ -23,8 +24,7 @@
    "fieldname": "customer_care_number",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Customer Care Number",
-   "reqd": 1
+   "label": "Customer Care Number"
   },
   {
    "fieldname": "headquaters",
@@ -32,6 +32,12 @@
    "in_list_view": 1,
    "label": "Headquaters",
    "reqd": 1
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
   }
  ],
  "grid_page_length": 50,
@@ -42,7 +48,7 @@
    "link_fieldname": "airline"
   }
  ],
- "modified": "2026-08-06 14:44:58.678283",
+ "modified": "2026-08-19 09:59:41.374371",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airline",

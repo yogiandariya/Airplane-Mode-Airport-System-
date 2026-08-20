@@ -38,18 +38,35 @@ class AirplaneTicket(WebsiteGenerator):
             frappe.throw("Departure Date/Time cannot be in the past.")
 
     def validate_capacity(self):
-        capacity = frappe.db.get_value("Airplane", self.flight, "capacity")
-        booked_count = frappe.db.count(
+        airplane = frappe.db.get_value("Airplane Flight", self.flight, "airplane")
+        capacity = frappe.db.get_value("Airplane", airplane, "capacity")
+
+        existing_tickets = frappe.db.count(
             "Airplane Ticket",
             {
                 "flight": self.flight,
-                "departure_date": self.departure_date,
-                "docstatus": 1,
                 "name": ["!=", self.name or ""],
             },
         )
-        if capacity and booked_count >= capacity:
-            frappe.throw(f"This flight is fully booked (capacity: {capacity}).")
+
+        if capacity and existing_tickets >= capacity:
+            frappe.throw(
+                f"Cannot book this ticket. Flight {self.flight} is already at full capacity ({capacity} seats)."
+            )
+
+    # def validate_capacity(self):
+    #     capacity = frappe.db.get_value("Airplane", self.flight, "capacity")
+    #     booked_count = frappe.db.count(
+    #         "Airplane Ticket",
+    #         {
+    #             "flight": self.flight,
+    #             "departure_date": self.departure_date,
+    #             "docstatus": 1,
+    #             "name": ["!=", self.name or ""],
+    #         },
+    #     )
+    #     if capacity and booked_count >= capacity:
+    #         frappe.throw(f"This flight is fully booked (capacity: {capacity}).")
 
     # ---- new: remove duplicate add-ons ----
     def remove_duplicate_addons(self):
