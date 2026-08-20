@@ -3,10 +3,12 @@ from frappe.utils import get_first_day, today
 
 
 def send_rent_reminders():
-    if not frappe.db.get_single_value(
+    reminders_enabled = frappe.db.get_single_value(
         "Airport Shop Settings",
-        "enable_rent_reminders"
-    ):
+        "enable_rent_reminders",
+    )
+
+    if not reminders_enabled:
         return
 
     month_start = get_first_day(today())
@@ -15,13 +17,13 @@ def send_rent_reminders():
         "Shop Lease Contract",
         filters={
             "docstatus": 1,
-            "status": "Active"
+            "status": "Active",
         },
         fields=[
             "name",
             "tenant",
             "rent_amount",
-            "shop"
+            "shop",
         ],
     )
 
@@ -40,7 +42,7 @@ def send_rent_reminders():
         tenant_email = frappe.db.get_value(
             "Tenant",
             contract.tenant,
-            "email"
+            "email",
         )
 
         if not tenant_email:
@@ -50,7 +52,7 @@ def send_rent_reminders():
             recipients=[tenant_email],
             subject="Rent Due Reminder",
             message=(
-                f"Rent of {contract.rent_amount} "
-                f"is due for shop {contract.shop} this month."
+                f"Rent of {contract.rent_amount} is due "
+                f"for shop {contract.shop} this month."
             ),
         )
